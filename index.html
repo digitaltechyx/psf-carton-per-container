@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Cartons per Container Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-card">
+            <div class="header-section">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="15" width="35" height="25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="10" y1="20" x2="45" y2="20" stroke="currentColor" stroke-width="1"/>
+                        <line x1="10" y1="25" x2="45" y2="25" stroke="currentColor" stroke-width="1"/>
+                        <line x1="10" y1="30" x2="45" y2="30" stroke="currentColor" stroke-width="1"/>
+                        <line x1="10" y1="35" x2="45" y2="35" stroke="currentColor" stroke-width="1"/>
+                        <rect x="30" y="50" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="42" y="50" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="36" y="38" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M 36 68 Q 50 75 64 68" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="header-content">
+                    <h1>Max Cartons per Container</h1>
+                    <p class="subtitle">Enter your carton dimensions to calculate the maximum number of cartons that would fit on a single Container.</p>
+                </div>
+            </div>
+
+            <div class="calculator-section">
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="section-label">Container Size</label>
+                        <div class="divider"></div>
+                    </div>
+                    <select id="container-size" class="modern-select">
+                        <option value="">Please select</option>
+                        <option value="20ft">20' Container</option>
+                        <option value="40ft">40' Container</option>
+                        <option value="40ft-hc">40' High-cube Container</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="section-label">Are all cartons identical?</label>
+                        <div class="divider"></div>
+                    </div>
+                    <select id="identical-cartons" class="modern-select">
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group carton-form-group">
+                    <div class="label-row">
+                        <label class="section-label">Carton Size</label>
+                        <label class="section-label">Dimensions</label>
+                    </div>
+                    <div class="carton-input-wrapper">
+                        <div class="dimension-inputs">
+                            <div class="dimension-field">
+                                <input type="number" id="carton-length" placeholder="0" min="0.01" step="0.01" class="dim-input">
+                                <label class="dim-label">L</label>
+                            </div>
+                            <div class="dimension-field">
+                                <input type="number" id="carton-width" placeholder="0" min="0.01" step="0.01" class="dim-input">
+                                <label class="dim-label">W</label>
+                            </div>
+                            <div class="dimension-field">
+                                <input type="number" id="carton-height" placeholder="0" min="0.01" step="0.01" class="dim-input">
+                                <label class="dim-label">H</label>
+                            </div>
+                        </div>
+                        <select id="dimension-unit" class="modern-select unit-select">
+                            <option value="foot">Foot</option>
+                            <option value="inches">Inches</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="calculate-btn" class="btn btn-primary">
+                        <span>Calculate</span>
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary">
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <div id="result" class="result-card hidden">
+                    <div class="result-header">
+                        <h3>Maximum Cartons</h3>
+                    </div>
+                    <div class="result-value" id="result-value">0</div>
+                    <div class="result-details" id="result-details"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
